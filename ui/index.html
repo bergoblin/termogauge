@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>TermoGauge</title>
+<link rel="stylesheet" href="app.css?v=100c">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="shared"><defs>
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363c42"/><stop offset="1" stop-color="#24282d"/></linearGradient>
+        <linearGradient id="vane" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9b3bd"/><stop offset="1" stop-color="#59626b"/></linearGradient>
+        <radialGradient id="hub"><stop offset="0" stop-color="#3f464d"/><stop offset="1" stop-color="#262b30"/></radialGradient>
+        <g id="blade"><path d="M-7 -12C-14.500 -23 -14.500 -36 -6 -45.200A45.600 45.600 0 0 1 17 -42.300C8.500 -34 5.500 -24 7.500 -12Z" fill="url(#vane)"/><path d="M-7 -12C-14.500 -23 -14.500 -36 -6 -45.200" fill="none" stroke="#fff" stroke-opacity=".28"/></g>
+        <linearGradient id="spill" x1="0" x2="1"><stop offset="0" style="stop-color:var(--spill,transparent)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--spill,transparent)" stop-opacity=".27"/></linearGradient>
+        <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4046"/><stop offset=".5" stop-color="#24282c"/><stop offset="1" stop-color="#2e3338"/></linearGradient>
+        <pattern id="hex" width="6" height="10.400" patternUnits="userSpaceOnUse"><path d="M3 0L6 1.700V5.200L3 6.900L0 5.200V1.700ZM0 6.900V10.400M6 6.900V10.400" fill="none" stroke="#0b0d0f"/></pattern>
+        <pattern id="bars" width="21" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.800" height="21" fill="#22262b"/><rect x="3.800" width=".8" height="21" fill="#59616a" fill-opacity=".55"/></pattern>
+        <pattern id="groove" width="21" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".9" height="21" fill="#59616a" fill-opacity=".4"/></pattern>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs></svg>
+<header>
+  <nav aria-label="Main">
+    <button type="button" data-page="monitor" aria-current="page">Monitor</button>
+    <button type="button" data-page="fansPage">Fans</button>
+    <button type="button" data-page="lighting">Lighting</button>
+    <button type="button" data-page="sensors">Sensors</button>
+    <button type="button" data-page="system">System</button>
+  </nav>
+  <button type="button" id="state" hidden></button>
+  <div id="profiles" role="group" aria-label="Profile"></div>
+  <button type="button" id="openSettings" aria-label="Settings"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><circle cx="12" cy="12" r="2.800"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="9" stroke-width="3" stroke-dasharray="3.534 3.534"/></svg></button>
+</header>
+
+<main id="monitor">
+  <section class="case" aria-label="Your PC">
+    <svg id="pc" viewBox="0 0 752 516" role="group" aria-label="Drawing of the PC: inside view and front view">
+      <!-- Inside view. 1.2 units are 1 mm: the case is 377 x 410 mm and the board 244 x 244 mm. -->
+      <g fill="#1b1e21"><rect x="24" y="498" width="60" height="12" rx="4"/><rect x="384" y="498" width="60" height="12" rx="4"/></g>
+      <rect class="frame" x="8" y="6" width="452" height="494" rx="10" fill="url(#metal)" stroke="#4a5057"/>
+      <rect x="18" y="18" width="432" height="470" rx="5" fill="#111315"/>
+      <rect x="215" y="18" width="235" height="470" fill="url(#spill)"/>
+      <rect id="partBoard" x="28" y="30" width="293" height="326" rx="4" fill="#1a1e22" stroke="#30353b"/>
+      <rect x="18" y="38" width="9" height="140" fill="#0b0d0f" stroke="#59616a" stroke-width="2" stroke-dasharray="5 3"/><g fill="#23282c" stroke="#3a4148"><rect x="82" y="35" width="128" height="13" rx="2"/><rect x="68" y="58" width="15" height="100" rx="2"/></g><path d="M90 35v13M98 35v13M106 35v13M114 35v13M122 35v13M130 35v13M138 35v13M146 35v13M154 35v13M162 35v13M170 35v13M178 35v13M186 35v13M194 35v13M202 35v13M68 66h15M68 74h15M68 82h15M68 90h15M68 98h15M68 106h15M68 114h15M68 122h15M68 130h15M68 138h15M68 146h15" stroke="#4a5057"/><g fill="#7b858e" stroke="#4a5057"><rect x="29" y="44" width="20" height="17" rx="1.500"/><rect x="29" y="66" width="22" height="20" rx="1.500"/><rect x="29" y="91" width="20" height="14" rx="1.500"/><rect x="29" y="110" width="20" height="14" rx="1.500"/><rect x="29" y="129" width="22" height="20" rx="1.500"/><rect x="29" y="154" width="16" height="20" rx="1.500"/></g>
+      <g id="partMemory" class="hit" role="button" tabindex="0" aria-label="RAM"><g id="sticks"></g><text x="273" y="181" class="part mid">RAM <tspan class="value" id="svgRam"></tspan></text><rect class="ring" x="230" y="32" width="86" height="158" rx="10"/></g>
+      <g id="partRear" class="hit" role="button" tabindex="0" aria-label="Rear fan" hidden><g transform="translate(43 108)"><rect x="-14" y="-70" width="28" height="140" rx="5" fill="#0d0f11" stroke="#59616a"/><g class="rearEdge edge"><path class="vane" style="--i:0" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:1" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:2" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:3" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:4" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/></g><rect x="-9" y="-19" width="18" height="38" rx="4" fill="#343a40" stroke="#14171a"/><path d="M-14 -62V-65a5 5 0 0 1 5-5H9a5 5 0 0 1 5 5V-62ZM-14 62V65a5 5 0 0 0 5 5H9a5 5 0 0 0 5-5V62Z" fill="#2a2f34"/></g><rect class="ring" x="24" y="33" width="38" height="150" rx="8"/></g>
+      <g id="partCpu" class="hit" role="button" tabindex="0" aria-label="CPU"><g data-cooler="standard"><g data-fan="cpuRotor" transform="translate(147 107)"></g></g><g data-cooler="tower"><rect x="100" y="53" width="62" height="108" rx="3" fill="url(#plate)" stroke="#59616a"/><path d="M106 53V161M156 53V161" stroke="#1b1f23"/><path d="M100 60H162M100 154H162" stroke="#4a5057" stroke-width=".8"/><g fill="#8f7058" stroke="#5d4a3a"><circle cx="112" cy="74" r="3.200"/><circle cx="112" cy="94" r="3.200"/><circle cx="112" cy="120" r="3.200"/><circle cx="112" cy="140" r="3.200"/><circle cx="150" cy="74" r="3.200"/><circle cx="150" cy="94" r="3.200"/><circle cx="150" cy="120" r="3.200"/><circle cx="150" cy="140" r="3.200"/></g><g transform="translate(178 107) scale(.9 .79)"><rect x="-14" y="-70" width="28" height="140" rx="5" fill="#0d0f11" stroke="#59616a"/><g class="cpuEdge edge"><path class="vane" style="--i:0" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:1" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:2" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:3" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:4" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/></g><rect x="-9" y="-19" width="18" height="38" rx="4" fill="#343a40" stroke="#14171a"/><path d="M-14 -62V-65a5 5 0 0 1 5-5H9a5 5 0 0 1 5 5V-62ZM-14 62V65a5 5 0 0 0 5 5H9a5 5 0 0 0 5-5V62Z" fill="#2a2f34"/></g></g><g data-cooler="liquid"><path d="M168 78C186 66 192 58 192 20M176 90C200 80 208 66 208 20" fill="none" stroke="#0b0d0f" stroke-width="11"/><path d="M168 78C186 66 192 58 192 20M176 90C200 80 208 66 208 20" fill="none" stroke="#343a40" stroke-width="8"/><rect x="107" y="67" width="80" height="80" rx="14" fill="#23272b" stroke="#454b52"/><circle cx="147" cy="107" r="33" fill="#111315" stroke="#59616a" stroke-width="2"/><circle cx="147" cy="107" r="25" fill="none" stroke="#7b858e" stroke-width="2"/></g><text x="147" y="181" class="part mid">CPU <tspan class="value" id="svgCpu"></tspan></text><rect class="ring" x="84" y="46" width="126" height="144" rx="12"/></g>
+      <g id="partDrive0" class="hit" role="button" tabindex="0" aria-label="SSD" hidden><g class="stick"></g><text x="146" y="286" class="part"><tspan></tspan> <tspan class="value"></tspan></text><text x="146" y="301" class="tiny"></text><rect class="ring" x="33" y="268" width="240" height="43" rx="8"/></g>
+      <g id="partGpu" class="hit" role="button" tabindex="0" aria-label="GPU"><g transform="translate(0 -64)"><rect x="19" y="254" width="6" height="74" rx="1.500" fill="#59616a"/><rect x="28" y="256" width="268" height="70" rx="6" fill="#1a1e22" stroke="#59616a"/><path d="M28 284V262a6 6 0 0 1 6-6H290a6 6 0 0 1 6 6V284Z" fill="url(#metal)"/><path d="M40 288v11M47 288v11M54 288v11M61 288v11M68 288v11M75 288v11M82 288v11M89 288v11M96 288v11M103 288v11M110 288v11M117 288v11M124 288v11M131 288v11M138 288v11M145 288v11M152 288v11M159 288v11M166 288v11M173 288v11M180 288v11M187 288v11M194 288v11M201 288v11M208 288v11M215 288v11M222 288v11M229 288v11M236 288v11M243 288v11M250 288v11M257 288v11M264 288v11M271 288v11M278 288v11M285 288v11" stroke="#4a5158" stroke-width="2.500"/><path d="M38 293.500H286" stroke="#8f7058" stroke-width="2.500"/><rect x="36" y="302" width="120" height="20" rx="3" fill="#0b0d0f"/><g transform="translate(96 312) rotate(90)"><g class="gpuRotor edge"><path class="vane" style="--i:0" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/><path class="vane" style="--i:1" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/><path class="vane" style="--i:2" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/><path class="vane" style="--i:3" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/><path class="vane" style="--i:4" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/></g></g><rect x="79" y="304" width="34" height="16" rx="3.500" fill="#343a40" stroke="#14171a"/><rect x="168" y="302" width="120" height="20" rx="3" fill="#0b0d0f"/><g transform="translate(228 312) rotate(90)"><g class="gpuRotor edge"><path class="vane" style="--i:0" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/><path class="vane" style="--i:1" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/><path class="vane" style="--i:2" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/><path class="vane" style="--i:3" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/><path class="vane" style="--i:4" d="M-4.20 0C-9.00 -22.4 -8.40 -44.8 -3.60 -56H5.40C7.80 -39.2 6.60 -19.6 4.20 0Z"/></g></g><rect x="211" y="304" width="34" height="16" rx="3.500" fill="#343a40" stroke="#14171a"/><rect x="28" y="256" width="268" height="70" rx="6" fill="none" stroke="#59616a"/><text x="42" y="276" class="part">GPU <tspan class="value" id="svgGpu"></tspan></text></g><rect class="ring" x="24" y="188" width="276" height="78" rx="10"/></g>
+      <g id="partDrive1" class="hit" role="button" tabindex="0" aria-label="SSD" hidden><g class="stick"></g><text x="146" y="330" class="part"><tspan></tspan> <tspan class="value"></tspan></text><text x="146" y="345" class="tiny"></text><rect class="ring" x="33" y="312" width="240" height="43" rx="8"/></g>
+      <g id="partPower" class="hit" role="button" tabindex="0" aria-label="Power"><rect x="18" y="374" width="372" height="114" rx="4" fill="url(#metal)"/><g stroke="#1b1f23" stroke-width="4" stroke-linecap="round"><path d="M230 396v26"/><path d="M244 396v26"/><path d="M258 396v26"/><path d="M272 396v26"/><path d="M286 396v26"/><path d="M300 396v26"/><path d="M314 396v26"/><path d="M328 396v26"/><path d="M342 396v26"/><path d="M356 396v26"/><path d="M370 396v26"/></g><text x="34" y="414" class="part">Power <tspan class="value" id="svgPower"></tspan></text><rect class="ring" x="22" y="378" width="364" height="106" rx="6"/></g>
+      <g id="partFront" class="hit" role="button" tabindex="0" aria-label="Front fans"><g data-front="1" transform="translate(428 96)"><rect x="-14" y="-70" width="28" height="140" rx="5" fill="#0d0f11"/><g class="frontEdge edge"><path class="vane" style="--i:0" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:1" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:2" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:3" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:4" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/></g><rect x="-9" y="-19" width="18" height="38" rx="4" fill="#343a40" stroke="#14171a"/><path d="M-14 -62V-65a5 5 0 0 1 5-5H9a5 5 0 0 1 5 5V-62Z M-14 62V65a5 5 0 0 0 5 5H9a5 5 0 0 0 5-5V62Z" fill="#2a2f34"/><rect class="frontLight" x="-14" y="-70" width="28" height="140" rx="5" fill="none" stroke-width="2.500"/></g><g data-front="2" transform="translate(428 246)"><rect x="-14" y="-70" width="28" height="140" rx="5" fill="#0d0f11"/><g class="frontEdge edge"><path class="vane" style="--i:0" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:1" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:2" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:3" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:4" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/></g><rect x="-9" y="-19" width="18" height="38" rx="4" fill="#343a40" stroke="#14171a"/><path d="M-14 -62V-65a5 5 0 0 1 5-5H9a5 5 0 0 1 5 5V-62Z M-14 62V65a5 5 0 0 0 5 5H9a5 5 0 0 0 5-5V62Z" fill="#2a2f34"/><rect class="frontLight" x="-14" y="-70" width="28" height="140" rx="5" fill="none" stroke-width="2.500"/></g><g data-front="3" transform="translate(428 396)"><rect x="-14" y="-70" width="28" height="140" rx="5" fill="#0d0f11"/><g class="frontEdge edge"><path class="vane" style="--i:0" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:1" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:2" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:3" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/><path class="vane" style="--i:4" d="M-5.95 0C-12.75 -24.0 -11.90 -48.0 -5.10 -60H7.65C11.05 -42.0 9.35 -21.0 5.95 0Z"/></g><rect x="-9" y="-19" width="18" height="38" rx="4" fill="#343a40" stroke="#14171a"/><path d="M-14 -62V-65a5 5 0 0 1 5-5H9a5 5 0 0 1 5 5V-62Z M-14 62V65a5 5 0 0 0 5 5H9a5 5 0 0 0 5-5V62Z" fill="#2a2f34"/><rect class="frontLight" x="-14" y="-70" width="28" height="140" rx="5" fill="none" stroke-width="2.500"/></g><rect class="ring" x="406" y="18" width="44" height="456" rx="10"/></g>
+      <!-- Front view: 203.5 mm wide, three 120 mm fans behind a mesh panel. -->
+      <g fill="#1b1e21"><rect x="510" y="498" width="44" height="12" rx="4"/><rect x="690" y="498" width="44" height="12" rx="4"/></g>
+      <rect class="frame" x="500" y="6" width="244" height="494" rx="10" fill="url(#metal)" stroke="#4a5057"/>
+      <rect x="512" y="18" width="220" height="470" rx="6" fill="#22262b"/><rect x="520" y="26" width="204" height="454" rx="3" fill="url(#groove)"/><rect x="547" y="28" width="150" height="450" rx="3" fill="#0d0f11"/>
+      <g id="partFace" class="hit" aria-hidden="true"><g data-front="1" data-fan="frontRotor" data-light="Front fans" transform="translate(622 98) scale(1.36)"></g><g data-front="2" data-fan="frontRotor" data-light="Front fans" transform="translate(622 253) scale(1.36)"></g><g data-front="3" data-fan="frontRotor" data-light="Front fans" transform="translate(622 408) scale(1.36)"></g><g class="grille"><rect x="547" y="28" width="150" height="450" fill="url(#hex)" opacity=".4"/><rect x="547" y="28" width="150" height="450" fill="url(#bars)"/><path d="M584 28V478M660 28V478" stroke="#22262b" stroke-width="4"/><rect x="547" y="28" width="150" height="450" rx="3" fill="none" stroke="#3a4148"/></g><rect class="ring" x="516" y="20" width="212" height="464" rx="12"/></g>
+      
+    </svg>
+  </section>
+
+  <section class="readings" aria-label="Readings">
+    <div class="overview">
+      <h1 id="headline">Reading sensors</h1>
+      <p id="detail">The first values take a few seconds.</p>
+    </div>
+    <div id="alerts" role="status"></div>
+    <div id="askFront" class="card" hidden><h2>Which ones are at the front?</h2><p>The motherboard knows their speed, not their place.</p><div id="frontChoices" class="choices"></div></div>
+    <div id="temps" class="overview"></div>
+    <div class="overview"><h2>Fans</h2><div id="fans"></div></div>
+    <div id="partDetail" hidden>
+      <button type="button" id="seeAll" class="link">‹ See all</button>
+      <h1 id="partName"></h1>
+      <p id="partModel"></p>
+      <div class="partNow"><output id="partValue"></output><span id="partSide"></span></div>
+      <div class="bar"><i id="partFill"></i><b id="partPeak" hidden></b></div>
+      <div class="scale"><span id="partWord"></span><span id="partLimit"></span></div>
+      <dl id="partRows"></dl>
+      <button type="button" id="swapFans" class="link" hidden>Swap front and rear</button>
+      <div id="peaks" hidden><span id="peaksSince"></span><button type="button" id="resetPeaks">Start again</button></div>
+      <div class="trend"><h2>Last 10 minutes</h2>
+      <svg id="chart" viewBox="0 0 400 104" role="img" aria-label="Temperature over the last 10 minutes">
+        <path d="M38 8H400M38 50H400M38 92H400" stroke="var(--line)"/>
+        <g class="axis"><text x="0" y="12">100°</text><text x="0" y="54">60°</text><text x="0" y="96">20°</text></g>
+        <path id="line" fill="none" stroke="var(--ice)" stroke-width="2.500" stroke-linejoin="round"/>
+      </svg></div>
+    </div>
+  </section>
+</main>
+
+<main id="fansPage" class="page wide" hidden>
+  <div class="side">
+    <h1>Fans</h1>
+    <p id="fanLead"></p>
+    <div id="fanList" role="group" aria-label="Fan"></div>
+    <div class="rules"><h2>Always on</h2><p>Full speed from 85 °C.</p><p id="fanFloor"></p><p>The BIOS takes over if a fan fails or the app closes.</p></div>
+  </div>
+  <div class="work">
+    <section id="testCard" class="card">
+      <h2 id="testTitle">Test your fans first</h2>
+      <p id="testText"></p>
+      <div id="testBar" class="bar" hidden><i></i></div>
+      <p id="testMessage" class="warmText"></p>
+      <div class="actions"><button type="button" class="main" id="startTest">Test fans</button><button type="button" id="cancelTest" hidden>Stop the test</button></div>
+    </section>
+    <section id="curveCard" class="card" aria-label="Curve">
+      <div class="cardHead"><h2 id="curveTitle"></h2><span id="curveNow"></span></div>
+      <svg id="curve" viewBox="0 0 800 316" role="img" aria-label="Fan speed by temperature">
+        <path d="M50 14H790M50 80H790M50 146H790M50 212H790M50 278H790" stroke="var(--line)"/>
+        <rect x="701.900" y="14" width="88.100" height="264" fill="var(--amber)" fill-opacity=".1"/>
+        <g class="axis"><text x="0" y="19">100%</text><text x="8" y="85">75%</text><text x="8" y="151">50%</text><text x="8" y="217">25%</text><text x="16" y="283">0%</text><text x="746" y="36" class="mid">Full speed</text>
+        <text x="146.500" y="302" class="mid">30°</text><text x="298.500" y="302" class="mid">45°</text><text x="450.500" y="302" class="mid">60°</text><text x="602.500" y="302" class="mid">75°</text><text x="702" y="302" class="mid">85 °C</text></g>
+        <path id="curveArea" fill="var(--ice)" fill-opacity=".1"/><path id="curveLine" fill="none" stroke="var(--ice)" stroke-width="3" stroke-linejoin="round"/>
+        <path id="curveMark" stroke="var(--ink)" stroke-width="1.500" stroke-dasharray="4 4"/><circle id="curveDot" r="6" fill="var(--ink)"/>
+        <g id="curvePoints"></g>
+      </svg>
+      <div id="curveSliders"></div>
+      <div class="actions end"><span id="curveSaved" role="status"></span><button type="button" id="resetCurve">Reset curve</button></div>
+    </section>
+    <section id="defaultCard" class="card" hidden><h2>Your fans passed the test</h2><div id="fanResults"></div><p>The BIOS still sets their speed. Choose a profile to let TermoGauge do it:</p><div class="actions" id="pickProfile"></div></section>
+  </div>
+</main>
+
+<main id="lighting" class="page wide" hidden>
+  <div class="side">
+    <h1>Lighting</h1>
+    <p id="lightLead"></p>
+    <label class="switch" id="linkBox"><input type="checkbox" id="linked"><span></span><b>All lights as one</b></label>
+    <p id="linkNote">Change one on its own and this switches off. Switch it on to link them again.</p>
+    <div id="lightParts"></div>
+    <button type="button" id="findLights">Find lights</button>
+  </div>
+  <div class="work">
+    <section id="offCard" class="card strip" hidden><div><h2>TermoGauge is not controlling your lights</h2><p>What you see below is only a preview.</p></div><button type="button" class="quiet" id="takeLights">Control my lights</button></section>
+    <section id="darkCard" class="card strip" hidden><div><h2>All lights are off for now</h2><p>Choose an effect or turn them back on.</p></div><button type="button" class="quiet" id="lightsBack">Turn the lights on</button></section>
+    <section id="rivalCard" class="card" hidden><h2>OpenRGB is open</h2><p>Two apps cannot control the same lights. It can still be running after its window is gone. Once it closes, TermoGauge takes over by itself.</p><div class="actions"><button type="button" class="main" id="closeRival">Close OpenRGB</button></div></section>
+    <section id="boardCard" class="card strip" hidden><div><h2>The case lights are not answering</h2><p>TermoGauge keeps trying. After sleep it can take up to a minute.</p></div><button type="button" class="quiet" id="retryLights">Try again</button></section>
+    <section id="memoryCard" class="card" hidden><h2 id="memoryTitle"></h2><p id="memoryText"></p><div class="actions"><button type="button" class="main" id="allowMemory">Use the RAM lights</button></div></section>
+    <section id="findCard" class="card" hidden><h2 id="findTitle"></h2><p>Look at your PC. One connector is blinking red and blue; everything else is dark. If nothing blinks, choose Nothing.</p><div id="findChoices" class="choices"></div><div class="actions"><button type="button" id="stopFind">Cancel</button></div></section>
+    <section id="effectCard" class="card">
+      <div class="cardHead lightHead"><h2 id="effectTitle"></h2><span id="effectNote"></span></div>
+      <div id="lightPreview"></div>
+      <h3 class="step">Effect</h3>
+      <div id="modes" role="radiogroup" aria-label="Effect"></div>
+      <div id="tune">
+        <div id="colorBox"><h3 class="step">Color</h3><label class="switch"><input type="checkbox" id="byTemperature"><span></span>By temperature</label><div id="heat" aria-hidden="true"><i></i><div><span>40 °C</span><span>85 °C</span></div></div><p id="heatNote">Of the hotter one, CPU or GPU. Amber is normal in demanding games; red asks for attention.</p><p id="keyboardNote" hidden>The keyboard follows in four steps: blue, green, amber and red. It stores every change, so it waits at least three minutes between them.</p><div id="colors" role="group" aria-label="Color"></div></div>
+        <label class="slider" id="brightBox"><span><b>Brightness</b><output id="brightValue"></output></span><input type="range" id="bright" min="10" max="100" step="5"></label>
+        <div id="speedBox"><h3 class="step">Speed</h3><div id="speed" class="segments" role="group" aria-label="Speed"></div></div>
+      </div>
+      <details id="beatBox" hidden><summary>Adjust the rhythm</summary><div><p id="beatText"></p><p id="beatNote" role="status"></p></div><button type="button" class="quiet" id="beat"></button></details>
+    </section>
+    <div class="release"><button type="button" id="findAgain">Identify connectors</button><button type="button" id="releaseLights">Leave the lights to another app</button></div>
+  </div>
+</main>
+
+<main id="sensors" class="page" hidden><h1>Sensors</h1><section id="dust" class="card strip" hidden><div><h2>Dust watch</h2><p id="dustText"></p><p id="dustMore"></p></div><button type="button" class="quiet" id="cleaned">I cleaned it</button></section><div id="details" class="groups"><p>Waiting for the first reading.</p></div><p id="idle"></p></main>
+<main id="system" class="page" hidden><h1>System</h1><div id="groups" class="groups"><p class="note">Reading your hardware.</p></div></main>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle">Settings</h2>
+  <div class="setting"><h3 id="themeLabel">Appearance</h3><div id="themes" class="segments" role="radiogroup" aria-labelledby="themeLabel"></div></div>
+  <label class="setting"><h3>Language</h3><select id="language" data-own></select></label>
+  <label class="setting"><h3>Lights off at shutdown and sleep</h3><span class="switch"><input type="checkbox" id="darkWithPc"><span></span></span></label>
+  <label class="setting"><h3>Keep running next to the clock</h3><span class="switch"><input type="checkbox" id="keepRunning"><span></span></span></label>
+  <h3 class="group">Your PC</h3>
+  <label class="setting"><h3>CPU cooler</h3><select id="cooler"><option value="standard">Standard</option><option value="tower">Tower</option><option value="liquid">Liquid</option></select></label>
+  <label class="setting"><h3>Front fans</h3><select id="frontCount"><option value="3">3</option><option value="2">2</option><option value="1">1</option><option value="0">None</option></select></label>
+  <h3 class="group">Your settings</h3>
+  <div class="setting"><h3>Copy</h3><div id="copyButtons" class="actions"><button type="button" id="saveCopy">Save file</button><button type="button" id="loadCopy">Load file</button></div><div id="copyWhat" class="sure" hidden><p>What should be loaded?</p><div class="actions"><button type="button" id="copyNo">Cancel</button><button type="button" id="copyPc">Only this PC</button><button type="button" class="main" id="copyAll">Everything</button></div><p>"Only this PC" brings the fan test and the connectors, not the colors.</p></div><p id="copyNote" class="warmText" role="status"></p></div>
+  <div class="setting"><h3>Default values</h3><div class="actions"><button type="button" id="restore">Restore</button></div></div>
+  <div class="actions end"><span id="version"></span><button type="button" class="link" id="showTour">See the tour</button><form method="dialog"><button class="main">Done</button></form></div>
+</dialog>
+<dialog id="restoreSure" class="small" aria-labelledby="sureTitle">
+  <h2 id="sureTitle">Restore the default values?</h2>
+  <p>Profiles, curves, colors and options go back to how they came. The fan test and the connectors stay.</p>
+  <form method="dialog" class="actions end"><button id="restoreNo">Cancel</button><button class="main" id="restoreYes">Restore</button></form>
+</dialog>
+<dialog id="tour" aria-labelledby="tourTitle" aria-describedby="tourText">
+  <div id="tourSpot"></div>
+  <div id="tourBubble"><i id="tourArrow"></i><h2 id="tourTitle"></h2><p id="tourText"></p>
+    <div class="tourFoot"><span id="tourCount"></span><button type="button" id="tourSkip">Skip</button><button type="button" id="tourBack">Back</button><button type="button" class="main" id="tourNext"></button></div></div>
+</dialog>
+<script src="i18n.js?v=100c"></script>
+<script src="app.js?v=100c"></script>
+</body>
+</html>
