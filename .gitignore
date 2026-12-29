@@ -1,0 +1,5 @@
+dist/
+libs/
+__pycache__/
+*.user
+.vs/
